@@ -2,6 +2,8 @@
 
 This is a bootloader for the Densha de GO! Plug & Play especially crafted for recovery purposes. It uses U-Boot's UMS function to expose the internal MMC as a mass storage device, allowing full backups and recoveries. It can be loaded via FEL mode, so it can be used even if the unit is unbootable.
 
+**WARNING**: You will have **full read/write access** to the internal storage. It is recommended to make a full backup before doing any changes. You are responsible for any modifications that may render the device unbootable.
+
 ## Requirements
 
 - Micro USB data cable
@@ -9,18 +11,20 @@ This is a bootloader for the Densha de GO! Plug & Play especially crafted for re
 
 ## Usage
 
-1. Connect the *Densha de GO! Plug & Play* with the USB cable to a PC. **Do not turn it on yet.**
+1. Get the latest release from the *Releases* section.
 
-2. Press and hold the **LEFT** button on the D-pad.
+2. Connect the *Densha de GO! Plug & Play* with the USB cable to a PC. **Do not turn it on yet.**
 
-3. Turn on the device while holding the button for ~5 seconds. It will enter **FEL mode**.
+3. Press and hold the **LEFT** button on the D-pad.
 
-4. Load the recovery bootloader via FEL:
+4. Turn on the device while holding the button for ~5 seconds. It will enter **FEL mode**.
+
+5. Load the recovery bootloader via FEL:
 ```
 sunxi-fel uboot u-boot-sunxi-with-spl.bin
 ```
 
-5. After a few seconds, your PC will detect a new mass storage device. Now you have full access to the internal MMC storage.
+6. After a few seconds, your PC will detect a new mass storage device. Now you have full access to the internal MMC storage.
 
 ## Manual build
 
