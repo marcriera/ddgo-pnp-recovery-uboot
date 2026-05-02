@@ -219,7 +219,7 @@
 		switch-power {
 			label = "Power Switch";
 			linux,code = <KEY_POWER>;
-			gpios = <&pio 11 7 GPIO_ACTIVE_LOW>; /* PL7 */
+			gpios = <&r_pio 0 7 GPIO_ACTIVE_LOW>; /* PL7 */
 		};
 	};
 
@@ -234,6 +234,12 @@
 		doorlamp {
 			label = "led2";
 			gpios = <&pio 6 11 GPIO_ACTIVE_HIGH>; /* PG11 */
+		};
+
+		power {
+			label = "green:power";
+			gpios = <&pio 6 10 GPIO_ACTIVE_HIGH>; /* PG10 */
+			default-state = "on";
 		};
 	};
 
@@ -337,6 +343,13 @@
 	status = "okay";
 };
 
+&pio {
+	vcc-pc-supply = <&reg_dcdc1>;
+	vcc-pe-supply = <&reg_eldo1>;
+	vcc-pf-supply = <&reg_dcdc1>;
+	vcc-pg-supply = <&reg_dc5ldo>;
+};
+
 &r_rsb {
 	status = "okay";
 
@@ -374,7 +387,6 @@
 	regulator-always-on;
 	regulator-min-microvolt = <700000>;
 	regulator-max-microvolt = <1400000>;
-	regulator-name = "axp22-dc5ldo";
 };
 
 &reg_dcdc1 {
